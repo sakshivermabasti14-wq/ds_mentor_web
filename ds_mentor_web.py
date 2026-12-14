@@ -173,7 +173,7 @@ st.caption("Hinglish Interactive Coding Coach — Python to Job-Ready Data Scien
 # Sidebar: API Key & Live Progress Tracker
 with st.sidebar:
     st.header("Setup")
-    env_key = os.environ.get("GEMINI_API_KEY", "")
+    env_key = st.secrets.get("GEMINI_API_KEY", "")
     api_key = st.text_input(
         "Gemini API Key",
         value=env_key,
