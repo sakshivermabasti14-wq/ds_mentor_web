@@ -321,18 +321,27 @@ if "chat" not in st.session_state:
         )
 
     with st.spinner("Professor session start kar rahe hain..."):
-        if "chat_started" not in st.session_state:
+    if "chat_started" not in st.session_state:
+        try:
             reply = st.session_state.chat.send_message(kickoff_prompt)
             st.session_state.chat_started = True
             st.session_state.messages.append({"role": "assistant", "content": reply.text})
+        except Exception as e:
+            st.warning("⚠️ Gemini server abhi thoda busy hai. Niche button daba kar dobara try karein.")
+            if st.button("🔄 Retry Session"):
+                st.rerun()
 
 
 def send_to_professor(user_text: str) -> None:
-    """Sends a message to the agent and appends both turns to session history."""
-    st.session_state.messages.append({"role": "user", "content": user_text})
-    with st.spinner("Professor check kar rahe hain..."):
-        reply = st.session_state.chat.send_message(user_text)
-    st.session_state.messages.append({"role": "assistant", "content": reply.text})
+    with st.spinner("Professor jawab soch rahe hain..."):
+        try:
+            reply = st.session_state.chat.send_message(user_text)
+            st.session_state.messages.append({"role": "user", "content": user_text})
+            st.session_state.messages.append({"role": "assistant", "content": reply.text})
+        except Exception as e:
+            st.warning("⚠️ Gemini server abhi thoda busy hai. Kripya apna message dobara bhejein.")
+        
+    
 
 
 # Two-column workspace: Chat on left, Python Code Pad on right
