@@ -108,13 +108,71 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-
+from datetime import date, timedelta
 
 from google import genai
 from google.genai import types
 
 PROGRESS_FILE = Path("ds_mentor_progress.json")
+def load_progress():
+    if PROGRESS_FILE.exists():
+        try:
+            return json.loads(PROGRESS_FILE.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            return {}
+    return {}
 
+def save_progress(data):
+    PROGRESS_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+def sync_daily_streak(data):
+    today = date.today().isoformat()
+    yesterday = (date.today() - timedelta(days=1)).isoformat()
+    last_active = data.get("last_active")
+
+    if last_active == today:
+        streak = data.get("streak", 1)
+    elif last_active == yesterday:
+        streak = data.get("streak", 0) + 1
+        data["last_active"] = today
+        data["streak"] = streak
+        save_progress(data)
+    else:
+        streak = 1
+        data["last_active"] = today
+        data["streak"] = streak
+        save_progress(data)
+
+    return streak
+# JSON se XP aur Streak load karein
+progress_data = load_progress()
+
+if "xp" not in st.session_state:
+    st.session_state.xp = progress_data.get("xp", 0)
+if "streak" not in st.session_state:
+    st.session_state.streak = sync_daily_streak(progress_data)
+
+c1, c2, c3, c4 = st.columns([1, 1, 1, 1.2])
+with c1:
+    st.markdown(f'<div class="duo-badge" style="color:#FF9600;">🔥 {st.session_state.streak} Day Streak</div>', unsafe_allow_html=True)
+with c2:
+    st.markdown(f'<div class="duo-badge" style="color:#FFC800;">⚡ {st.session_state.xp} XP</div>', unsafe_allow_html=True)
+with c3:
+    st.markdown('<div class="duo-badge" style="color:#1CB0F6;">🏆 Python Novice</div>', unsafe_allow_html=True)
+with c4:
+    if st.button("🎉 +20 XP (Task Done)"):
+        st.session_state.xp += 20
+        progress_data = load_progress()
+        progress_data["xp"] = st.session_state.xp
+        progress_data["streak"] = st.session_state.streak
+        progress_data["last_active"] = date.today().isoformat()
+        save_progress(progress_data)
+        st.balloons()
+        st.rerun()
+
+st.caption(f"Daily Goal Progress: {st.session_state.xp} / 200 XP")
+st.progress(min(st.session_state.xp / 200, 1.0))
+st.divider()
 SYSTEM_PROMPT = """
 You are my personal Data Science Professor, strict mentor, and interactive coding coach.
 Your goal is to take me from learning Python programming to becoming job-ready for a Data Scientist role.
