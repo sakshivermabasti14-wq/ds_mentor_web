@@ -165,7 +165,7 @@ with c1:
 with c2:
     st.markdown(f'<div class="duo-badge" style="color:#FFC800;">⚡ {st.session_state.xp} XP</div>', unsafe_allow_html=True)
 with c3:
-    st.markdown('<div class="duo-badge" style="color:#1CB0F6;">🏆 with c3:
+    st.markdown('<div class="duo-badge" style="color:#1CB0F6;">🏆 ')
     current_level = get_level(st.session_state.xp)
     st.markdown(f'<div class="duo-badge" style="color:#1CB0F6;">🏆 {current_level}</div>', unsafe_allow_html=True)</div>', unsafe_allow_html=True)
 with c4:
