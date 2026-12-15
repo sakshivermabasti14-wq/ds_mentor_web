@@ -321,7 +321,7 @@ if "chat" not in st.session_state:
         )
 
     with st.spinner("Professor session start kar rahe hain..."):
-    if "chat_started" not in st.session_state:
+     if "chat_started" not in st.session_state:
         try:
             reply = st.session_state.chat.send_message(kickoff_prompt)
             st.session_state.chat_started = True
