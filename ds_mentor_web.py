@@ -1,16 +1,6 @@
-"""
-Data Science Professor & Interactive Coding Coach — Web Interface (Streamlit)
------------------------------------------------------------------------------
-Requirements:
-    pip install streamlit google-genai
-
-Setup:
-    export GEMINI_API_KEY="your_api_key_here"   # Or enter it in the app sidebar
-
-Run:
-    streamlit run ds_mentor_web.py
-"""
-
+import streamlit as st
+st.set_page_config(page_title="Data Science Professor",layout="wide")
+st.markdown(""".stApp{background-color:#f4f6f9;}""",unsafe_allow_html=Ture)
 import json
 import os
 import subprocess
@@ -18,7 +8,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-import streamlit as st
+
 from google import genai
 from google.genai import types
 
