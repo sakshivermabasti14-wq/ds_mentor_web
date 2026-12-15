@@ -123,6 +123,34 @@ def sync_daily_streak(data):
         save_progress(data)
 
     return streak
+    def get_level(xp):
+    if xp < 100:
+        return "Python Novice"
+    elif xp < 250:
+        return "Python Explorer"
+    elif xp < 500:
+        return "Data Apprentice"
+    elif xp < 1000:
+        return "ML Builder"
+    else:
+        return "Data Scientist Pro"
+
+def add_xp(amount=20):
+    old_level = get_level(st.session_state.xp)
+    st.session_state.xp += amount
+    new_level = get_level(st.session_state.xp)
+
+    progress_data = load_progress()
+    progress_data["xp"] = st.session_state.xp
+    progress_data["streak"] = st.session_state.streak
+    progress_data["last_active"] = date.today().isoformat()
+    save_progress(progress_data)
+
+    if new_level != old_level:
+        st.balloons()
+        st.toast(f"🏆 Level Up! Ab aap {new_level} ban gayi hain!")
+    else:
+        st.toast(f"⚡ +{amount} XP mil gaye!")
 # JSON se XP aur Streak load karein
 progress_data = load_progress()
 
@@ -137,10 +165,17 @@ with c1:
 with c2:
     st.markdown(f'<div class="duo-badge" style="color:#FFC800;">⚡ {st.session_state.xp} XP</div>', unsafe_allow_html=True)
 with c3:
-    st.markdown('<div class="duo-badge" style="color:#1CB0F6;">🏆 Python Novice</div>', unsafe_allow_html=True)
+    st.markdown('<div class="duo-badge" style="color:#1CB0F6;">🏆 with c3:
+    current_level = get_level(st.session_state.xp)
+    st.markdown(f'<div class="duo-badge" style="color:#1CB0F6;">🏆 {current_level}</div>', unsafe_allow_html=True)</div>', unsafe_allow_html=True)
 with c4:
-    if st.button("🎉 +20 XP (Complete Task)"):
-        st.session_state.xp += 20
+        if st.button("🚀 Run & Submit Code"):
+    if user_code.strip():
+        # --- Aapka existing code execution aur AI Mentor logic yahan rahega ---
+        
+        # Agar code bina error ke run ho gaya (ya submit ho gaya), toh XP dein:
+        add_xp(20)
+        st.rerun()  # Top bar par XP aur Level turant update karne ke liye
         progress_data = load_progress()
         progress_data["xp"] = st.session_state.xp
         progress_data["streak"] = st.session_state.streak
