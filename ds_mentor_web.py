@@ -160,7 +160,7 @@ with c2:
 with c3:
     st.markdown('<div class="duo-badge" style="color:#1CB0F6;">🏆 Python Novice</div>', unsafe_allow_html=True)
 with c4:
-    if st.button("🎉 +20 XP (Task Done)"):
+    if st.button("🎉 +20 XP (Complete Task)"):
         st.session_state.xp += 20
         progress_data = load_progress()
         progress_data["xp"] = st.session_state.xp
