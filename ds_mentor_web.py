@@ -1,6 +1,107 @@
 import streamlit as st
-st.set_page_config(page_title="Data Science Professor",layout="wide")
-st.markdown("<style>.stApp{background-color:#f4f6f9;}<style>",unsafe_allow_html=True)
+st.set_page_config(page_title="Data Science Professor AI", page_icon="🦉", layout="wide")
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap');
+
+/* पूरे ऐप का फॉन्ट और साफ बैकग्राउंड */
+html, body, [class*="css"] {
+    font-family: 'Nunito', sans-serif !important;
+}
+.stApp {
+    background-color: #F7F9FA;
+}
+
+/* साइडबार का रंग और बॉर्डर */
+[data-testid="stSidebar"] {
+    background-color: #FFFFFF;
+    border-right: 2px solid #E5E5E5;
+}
+
+/* Duolingo स्टाइल 3D ग्रीन बटन */
+div.stButton > button {
+    background-color: #58CC02 !important;
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+    font-size: 16px !important;
+    border: none !important;
+    border-bottom: 4px solid #46A302 !important;
+    border-radius: 14px !important;
+    padding: 0.55rem 1.2rem !important;
+    transition: all 0.1s ease !important;
+}
+div.stButton > button:hover {
+    background-color: #61E002 !important;
+    border-bottom: 4px solid #46A302 !important;
+}
+div.stButton > button:active {
+    transform: translateY(3px) !important;
+    border-bottom: 1px solid #46A302 !important;
+}
+
+/* चैट मैसेज को कार्ड जैसा लुक देना */
+[data-testid="stChatMessage"] {
+    background-color: #FFFFFF;
+    border: 2px solid #E5E5E5;
+    border-radius: 16px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 0 #E5E5E5;
+}
+
+/* Python Code Pad का बॉक्स */
+textarea {
+    background-color: #1E293B !important;
+    color: #F8FAFC !important;
+    border: 3px solid #1CB0F6 !important;
+    border-radius: 14px !important;
+    font-family: monospace !important;
+    font-size: 15px !important;
+}
+
+/* Duolingo टॉप स्टेट्स कार्ड्स */
+.duo-badge {
+    background: #FFFFFF;
+    border: 2px solid #E5E5E5;
+    border-bottom: 4px solid #E5E5E5;
+    border-radius: 16px;
+    padding: 10px 14px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 18px;
+}
+
+/* ग्रीन प्रोग्रेस बार */
+.stProgress > div > div > div > div {
+    background-color: #58CC02 !important;
+    border-radius: 10px;
+}
+</style>
+""", unsafe_allow_html=True)
+
+# Duolingo-Style Gamification Bar
+if "xp" not in st.session_state:
+    st.session_state.xp = 40
+if "streak" not in st.session_state:
+    st.session_state.streak = 1
+
+c1, c2, c3, c4 = st.columns([1, 1, 1, 1.2])
+with c1:
+    st.markdown(f'<div class="duo-badge" style="color:#FF9600;">🔥 {st.session_state.streak} Day Streak</div>', unsafe_allow_html=True)
+with c2:
+    st.markdown(f'<div class="duo-badge" style="color:#FFC800;">⚡ {st.session_state.xp} XP</div>', unsafe_allow_html=True)
+with c3:
+    st.markdown('<div class="duo-badge" style="color:#1CB0F6;">🏆 Python Novice</div>', unsafe_allow_html=True)
+with c4:
+    if st.button("🎉 +20 XP (Task Done)"):
+        st.session_state.xp += 20
+        st.balloons()
+        st.rerun()
+
+st.caption(f"Daily Goal Progress: {st.session_state.xp} / 200 XP")
+st.progress(min(st.session_state.xp / 200, 1.0))
+st.divider()
+
 import json
 import os
 import subprocess
