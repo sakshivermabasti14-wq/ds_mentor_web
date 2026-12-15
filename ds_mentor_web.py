@@ -1,6 +1,6 @@
 import streamlit as st
 st.set_page_config(page_title="Data Science Professor",layout="wide")
-st.markdown(""".stApp{background-color:#f4f6f9;}""",unsafe_allow_html=True)
+st.markdown("<style>.stApp{background-color:#f4f6f9;}<style>",unsafe_allow_html=True)
 import json
 import os
 import subprocess
