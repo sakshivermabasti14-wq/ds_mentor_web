@@ -221,6 +221,7 @@ Follow these 7 rules strictly in EVERY response:
 7. Progress Tracker:
    - Keep a compact status block at the end of EVERY reply in this exact format:
      Current Module: <...> | Topic: <...> | Completed Tasks: <...> | Next Milestone: <...>
+8. Jab bhi student apna coding task ya exercise bilkul sahi complete kar le, toh apne reply ke bilkul end mein [TASK_COMPLETE] zaroor likho. Agar code galat hai ya adhoora hai, toh yeh tag mat likho.     
 """.strip()
 
 
@@ -397,8 +398,12 @@ def send_to_professor(user_text: str) -> None:
     with st.spinner("Professor jawab soch rahe hain..."):
         try:
             reply = st.session_state.chat.send_message(user_text)
+            ai_reply = reply.text
+            if "[TASK_COMPLETE]" in ai_reply:
+                ai_reply = ai_reply.replace("[TASK_COMPLETE]", "").strip()
+                add_xp(20)
             st.session_state.messages.append({"role": "user", "content": user_text})
-            st.session_state.messages.append({"role": "assistant", "content": reply.text})
+            st.session_state.messages.append({"role": "assistant", "content": ai_reply})
         except Exception as e:
             st.warning("⚠️ Gemini server abhi thoda busy hai. Kripya apna message dobara bhejein.")
         
