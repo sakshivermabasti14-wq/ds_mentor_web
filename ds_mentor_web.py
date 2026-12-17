@@ -123,7 +123,7 @@ def sync_daily_streak(data):
         save_progress(data)
 
     return streak
-    def get_level(xp):
+def get_level(xp):
     if xp < 100:
         return "Python Novice"
     elif xp < 250:
