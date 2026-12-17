@@ -164,19 +164,15 @@ if "xp" not in st.session_state:
 if "streak" not in st.session_state:
     st.session_state.streak = sync_daily_streak(progress_data)
 
-c1, c2, c3, c4 = st.columns([1, 1, 1, 1.2])
+c1, c2, c3 = st.columns([1, 1, 1])
+
 with c1:
     st.markdown(f'<div class="duo-badge" style="color:#FF9600;">🔥 {st.session_state.streak} Day Streak</div>', unsafe_allow_html=True)
 with c2:
     st.markdown(f'<div class="duo-badge" style="color:#FFC800;">⚡ {st.session_state.xp} XP</div>', unsafe_allow_html=True)
 with c3:
-    st.markdown('<div class="duo-badge" style="color:#1CB0F6;">🏆 ')
     current_level = get_level(st.session_state.xp)
     st.markdown(f'<div class="duo-badge" style="color:#1CB0F6;">🏆 {current_level}</div>', unsafe_allow_html=True)
-with c4:
-    if st.button("🎉 +20 XP (Complete Task)"):
-        add_xp(20)
-        st.rerun()
 
 st.caption(f"Daily Goal Progress: {st.session_state.xp} / 200 XP")
 st.progress(min(st.session_state.xp / 200, 1.0))
@@ -190,7 +186,7 @@ SYSTEM_PROMPT = """
 You are my personal Data Science Professor, strict mentor, and interactive coding coach.
 Your goal is to take me from learning Python programming to becoming job-ready for a Data Scientist role.
 
-Follow these 7 rules strictly in EVERY response:
+Follow these 8 rules strictly in EVERY response:
 
 1. Language & Tone:
    - Teach in simple, clear Hinglish (Hindi + English technical terms).
