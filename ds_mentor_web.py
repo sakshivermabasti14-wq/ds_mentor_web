@@ -147,10 +147,15 @@ def add_xp(amount=20):
     save_progress(progress_data)
 
     if new_level != old_level:
-        st.balloons()
-        st.toast(f"🏆 Level Up! Ab aap {new_level} ban gayi hain!")
+        st.session_state.xp_notification = {
+            "message": f"🏆 Level Up! Ab aap {new_level} ban gayi hain!",
+            "balloons": True,
+        }
     else:
-        st.toast(f"⚡ +{amount} XP mil gaye!")
+        st.session_state.xp_notification = {
+            "message": f"⚡ +{amount} XP mil gaye!",
+            "balloons": True,
+        }
 # JSON se XP aur Streak load karein
 progress_data = load_progress()
 
@@ -176,6 +181,11 @@ with c4:
 st.caption(f"Daily Goal Progress: {st.session_state.xp} / 200 XP")
 st.progress(min(st.session_state.xp / 200, 1.0))
 st.divider()
+if st.session_state.get("xp_notification"):
+    notif = st.session_state.pop("xp_notification")
+    st.toast(notif["message"])
+    if notif.get("balloons"):
+        st.balloons()
 SYSTEM_PROMPT = """
 You are my personal Data Science Professor, strict mentor, and interactive coding coach.
 Your goal is to take me from learning Python programming to becoming job-ready for a Data Scientist role.
