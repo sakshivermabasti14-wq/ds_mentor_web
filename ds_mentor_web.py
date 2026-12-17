@@ -169,19 +169,8 @@ with c3:
     current_level = get_level(st.session_state.xp)
     st.markdown(f'<div class="duo-badge" style="color:#1CB0F6;">🏆 {current_level}</div>', unsafe_allow_html=True)
 with c4:
-        if st.button("🚀 Run & Submit Code"):
-    if user_code.strip():
-        # --- Aapka existing code execution aur AI Mentor logic yahan rahega ---
-        
-        # Agar code bina error ke run ho gaya (ya submit ho gaya), toh XP dein:
+    if st.button("🎉 +20 XP (Complete Task)"):
         add_xp(20)
-        st.rerun()  # Top bar par XP aur Level turant update karne ke liye
-        progress_data = load_progress()
-        progress_data["xp"] = st.session_state.xp
-        progress_data["streak"] = st.session_state.streak
-        progress_data["last_active"] = date.today().isoformat()
-        save_progress(progress_data)
-        st.balloons()
         st.rerun()
 
 st.caption(f"Daily Goal Progress: {st.session_state.xp} / 200 XP")
